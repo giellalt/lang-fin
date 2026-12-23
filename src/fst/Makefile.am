@@ -85,12 +85,14 @@ endif # CAN_FOMA
 # The HFST Grammar Checker analyser (keep the Err/SpaceCmp strings):
 .generated/analyser-gramcheck-gt-desc.hfst: .generated/analyser-gramcheck-gt-desc.tmp.hfst \
 				filters/rename-POS_before_Der-tags.hfst      \
-				filters/convert_to_flags-CmpNP-tags.hfst
+				filters/convert_to_flags-CmpNP-tags.hfst     \
+				filters/split-CmpNP-tags.hfst
 	$(AM_V_HXFST)$(PRINTF) "\
 	set encode-weights ON\n\
 	read regex \
 		    @\"filters/convert_to_flags-CmpNP-tags.hfst\"     \
 		.o. @\"filters/split-CmpNP-tags.hfst\"                \
+		.o. @\"$<\"                                           \
 		;\n\
 	twosided flag-diacritics\n\
 	invert net\n\
