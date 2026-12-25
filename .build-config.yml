@@ -1,9 +1,7 @@
 build:
   analysers: true
   spellers: true
-  # Off until its tokeniser is smaller: with the lexicon in it, the .drb is
-  # 1.5 GB, which is too much for phones. CI publishes the speller alone.
-  grammar-checkers: false
+  grammar-checkers: true
   tts-textproc: false
   hyphenators: false
 check:
